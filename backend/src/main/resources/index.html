@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧健康日誌與風險評估系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>智慧健康日誌</h1>
+
+        <section class="input-form">
+            <h2>新增健康日誌</h2>
+            <form id="healthLogForm">
+                <div class="form-group">
+                    <label for="logDate">日期:</label>
+                    <input type="date" id="logDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="sleepHours">睡眠時數 (小時):</label>
+                    <input type="number" id="sleepHours" step="0.1" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="steps">步數:</label>
+                    <input type="number" id="steps" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="moodScore">心情分數 (1-10):</label>
+                    <input type="number" id="moodScore" min="1" max="10" required>
+                </div>
+                <button type="submit" id="submitBtn">新增日誌</button>
+                <div id="loadingIndicator" class="loading-indicator"></div>
+                <div id="formMessage" class="message"></div>
+            </form>
+        </section>
+
+        <section class="risk-assessment">
+            <h2>即時風險評估</h2>
+            <div class="risk-display">
+                <p>當前風險等級: <span id="currentRiskLevel" class="risk-badge">N/A</span></p>
+            </div>
+        </section>
+
+        <section class="history-logs">
+            <h2>歷史健康日誌</h2>
+            <div class="filter-controls">
+                <label for="startDate">開始日期:</label>
+                <input type="date" id="startDate">
+                <label for="endDate">結束日期:</label>
+                <input type="date" id="endDate">
+                <button id="filterBtn">篩選</button>
+            </div>
+            <div id="historyLoadingIndicator" class="loading-indicator"></div>
+            <div id="historyMessage" class="message"></div>
+            <table id="healthLogsTable">
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>睡眠時數</th>
+                        <th>步數</th>
+                        <th>心情分數</th>
+                        <th>風險等級</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Health logs will be inserted here -->
+                </tbody>
+            </table>
+            <canvas id="healthChart"></canvas>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
